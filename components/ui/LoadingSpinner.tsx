@@ -1,113 +1,56 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 interface LoadingSpinnerProps {
-  size?: 'sm' | 'md' | 'lg' | 'xl';
-  color?: 'primary' | 'secondary' | 'white' | 'gray';
-  className?: string;
-  fullScreen?: boolean;
-  text?: string;
-}
-
-const sizeClasses = {
-  sm: 'w-4 h-4',
-  md: 'w-6 h-6', 
-  lg: 'w-8 h-8',
-  xl: 'w-12 h-12'
-};
-
-const colorClasses = {
-  primary: 'text-emerald-600',
-  secondary: 'text-blue-600',
-  white: 'text-white',
-  gray: 'text-gray-600'
-};
-
-export default function LoadingSpinner({
-  size = 'md',
-  color = 'primary',
-  className = '',
-  fullScreen = false,
-  text = 'Loading...'
-}: LoadingSpinnerProps) {
-  const spinnerElement = (
-    <div className="flex flex-col items-center gap-3">
-      {/* Animated Spinner */}
-      <div 
-        className={cn(
-          'animate-spin rounded-full border-2 border-transparent',
-          sizeClasses[size],
-          colorClasses[color],
-          className
-        )}
-        style={{
-          borderTopColor: 'currentColor',
-          borderRightColor: 'currentColor',
-        }}
-        role="status"
-        aria-label={text}
-      />
-      
-      {/* Loading text */}
-      {text && (
-        <span className={cn(
-          'text-sm font-medium',
-          colorClasses[color]
-        )}>
-          {text}
-        </span>
-      )}
-    </div>
-  );
-
-  if (fullScreen) {
-    return (
-      <div className="fixed inset-0 bg-white/80 backdrop-blur-sm flex items-center justify-center z-50">
-        {spinnerElement}
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex items-center justify-center p-8">
-      {spinnerElement}
-    </div>
-  );
-}
-
-// Alternative CSS-only spinner (more performant)
-export function SimpleSpinner({ 
-  className = '',
-  size = 'md' 
-}: { 
-  className?: string;
   size?: 'sm' | 'md' | 'lg';
-}) {
+  text?: string;
+  className?: string;
+}
+
+export default function LoadingSpinner({ 
+  size = 'md', 
+  text, 
+  className = '' 
+}: LoadingSpinnerProps) {
+  const sizeClasses = {
+    sm: 'w-4 h-4',
+    md: 'w-8 h-8',
+    lg: 'w-12 h-12'
+  };
+
   return (
-    <div 
-      className={cn(
-        'animate-spin rounded-full border-2 border-gray-300 border-t-emerald-600',
-        sizeClasses[size],
-        className
+    <div className={cn('flex flex-col items-center justify-center', className)}>
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+        className={cn(
+          'border-2 border-gray-200 border-t-blue-600 rounded-full',
+          sizeClasses[size]
+        )}
+      />
+      {text && (
+        <p className="mt-2 text-sm text-gray-600">{text}</p>
       )}
-      role="status"
-      aria-label="Loading"
-    >
-      <span className="sr-only">Loading...</span>
     </div>
   );
 }
 
-// Skeleton loader for news cards
 export function NewsSkeleton() {
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
-      <div className="h-48 bg-gray-300"></div>
-      <div className="p-4">
-        <div className="h-4 bg-gray-300 rounded mb-2"></div>
-        <div className="h-4 bg-gray-300 rounded w-3/4 mb-2"></div>
-        <div className="h-3 bg-gray-300 rounded w-1/2"></div>
+    <div className="bg-white rounded-lg shadow-md overflow-hidden">
+      <div className="h-32 sm:h-40 lg:h-48 bg-gray-200 animate-pulse"></div>
+      <div className="p-4 space-y-3">
+        <div className="flex items-center gap-2">
+          <div className="w-3 h-3 bg-gray-200 rounded-full animate-pulse"></div>
+          <div className="h-3 bg-gray-200 rounded w-20 animate-pulse"></div>
+          <div className="h-3 bg-gray-200 rounded w-16 animate-pulse"></div>
+        </div>
+        <div className="h-4 bg-gray-200 rounded animate-pulse"></div>
+        <div className="h-4 bg-gray-200 rounded w-3/4 animate-pulse"></div>
+        <div className="h-3 bg-gray-200 rounded animate-pulse"></div>
+        <div className="h-3 bg-gray-200 rounded w-2/3 animate-pulse"></div>
       </div>
     </div>
   );
